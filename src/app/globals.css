@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+@theme {
+  --color-cream: #f6efe6;
+  --color-ink: #201131;
+  --color-orange: #e74620;
+  --color-coral: #ff7758;
+  --color-mint: #83d9ad;
+  --color-muted: #70617d;
+  --color-phone: #211234;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --text-phone-title: clamp(2.5rem, 13cqw, 3.5rem);
+  --text-phone-body: clamp(0.8125rem, 4cqw, 1rem);
+  --text-phone-small: clamp(0.6875rem, 3.5cqw, 0.875rem);
+  --text-phone-label: clamp(0.625rem, 3cqw, 0.75rem);
+  --animate-screen-in: screen-in 250ms ease-out;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-cream);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, a, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 5px;
+  }
+
+  ::selection {
+    background: #ff77584d;
+  }
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wallpaper-stars {
+  background-image:
+    radial-gradient(circle at 15% 12%, #ffefd8 0 1px, transparent 1.5px),
+    radial-gradient(circle at 42% 5%, #ffefd8 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 84% 8.5%, #ffefd8 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 89% 28.5%, #ffefd8 0 1px, transparent 1.5px),
+    radial-gradient(circle at 7.5% 32%, #ffefd8 0 0.6px, transparent 1.1px),
+    radial-gradient(circle at 67% 18%, #ffefd8 0 0.6px, transparent 1.1px);
+}
+
+.phone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b4a3c3 transparent;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
